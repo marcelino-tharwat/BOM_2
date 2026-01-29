@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Typing...</title>
+</head>
+
+<body>
+
+  <h3 id="text"></h3>
+
+  <script>
+    function startTyping(message) {
+      var i = 0;
+      var output = document.getElementById("text");
+
+      var typingInterval = setInterval(function () {
+        output.innerHTML += message[i];
+        i++;
+
+        if (i === message.length) {
+          clearInterval(typingInterval);
+          window.close();
+        }
+      }, 200);
+    }
+  </script>
+
+</body>
+
+</html>

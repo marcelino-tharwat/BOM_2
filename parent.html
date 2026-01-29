@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Typing Message - Parent</title>
+</head>
+
+<body>
+
+  <h2>Typing Message Task</h2>
+  <button onclick="startTyping()">Start</button>
+
+  <script>
+    function startTyping() {
+      var message = prompt("Enter your message:");
+
+      if (!message) return;
+
+      var child = window.open(
+        "child.html",
+        "",
+        "width=400,height=200"
+      );
+
+      child.onload = function () {
+        child.startTyping(message);
+      };
+    }
+  </script>
+
+</body>
+
+</html>
